@@ -9,7 +9,7 @@ def auto_enroll_dialog(subject_code):
     res=supabase.table("subjects").select("subject_id,name").eq("subject_code",subject_code).execute()
     if not res.data:
         st.error("Subject Code not found")
-        if st.button("Close"):
+        if st.button("Close",key="close_not_found_btn"):
             st.query_params.clear()
             st.rerun()
         return
@@ -17,18 +17,18 @@ def auto_enroll_dialog(subject_code):
     check=supabase.table("subject_students").select("*").eq("subject_id",subject["subject_id"]).eq("student_id",student_id).execute()
     if check.data:
         st.info("You are already enrolled")
-        if st.button("Go it!"):
+        if st.button("Go it!",key="already_enrolled_info_btn"):
             st.query_params.clear()
             st.rerun()
         return
     st.markdown(f"Would you like to enroll in **{subject['name']}**?")
     col1,col2=st.columns(2)
     with col1:
-        if st.button("Go it!"):
+        if st.button("Got it!",key="already_enrolled_btn"):
             st.query_params.clear()
             st.rerun()
     with col2:
-        if st.button("Yes enroll now",type="primary",width="stretch"):
+        if st.button("Yes enroll now",type="primary",width="stretch",key="yes_enroll_now_btn"):
             enroll_student_to_subject(student_id,subject["subject_id"])
             st.success("Joined Successfully")
             st.query_params.clear()
