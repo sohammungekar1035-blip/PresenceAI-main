@@ -104,7 +104,7 @@ def student_screen():
     show_registration=False
     photos_source=st.camera_input("Position your face in center")
     if photos_source:
-        img=np.array(Image.open(photos_source))
+        img=np.array(Image.open(photos_source).convert("RGB"))
         with st.spinner("Ai is scaning....."):
             detected,all_ids,num_faces=predict_attendance(img)
 

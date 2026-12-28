@@ -88,9 +88,9 @@ def predict_attendance(class_image_np):
 
         student_embedding=x_train[y_train.index(predicted_id)]
         best_match_score=np.linalg.norm(student_embedding-encoding)
-        resemblence_threshold=0.6
+        resemblence_threshold=0.45
 
-        if best_match_score <=0.6:
+        if best_match_score <=0.45:
             detected_students[predicted_id]=True
 
     return detected_students,all_students,len(encodings)
