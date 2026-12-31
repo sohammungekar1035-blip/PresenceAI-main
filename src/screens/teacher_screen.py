@@ -249,7 +249,8 @@ def teacher_screen_login():
     with btn1:
         if st.button("Login", icon=":material/passkey:", shortcut="control+enter", width="stretch"):
             if login_teacher(teacher_username, teacher_psswd):
-                st.toast("Welcome", icon="👋")
+                teacher_name=st.session_state.teacher_data["name"]
+                st.toast(f"Welcome {teacher_name}", icon="👋")
                 import time
                 time.sleep(1)
                 st.rerun()

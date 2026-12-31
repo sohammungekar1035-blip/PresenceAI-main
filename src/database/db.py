@@ -25,12 +25,25 @@ def teacher_login(username,password):
             return teacher
     return None
 
+def student_login(username,password):
+    response=supabase.table("students").select("*").eq("username",username).execute()
+    if response.data:
+        student=response.data[0]
+        if check_pass(password,student["password"]):
+            return student
+
+    return False
+
+def check_student_exist(username):
+    response=supabase.table("students").select("*").eq("username",username).execute()
+    return len(response.data)>0
+
 def get_all_students():
     response=supabase.table("students").select("*").execute()
     return response.data
 
-def create_student(new_name,face_embedding=None,voice_embedding=None):
-    data={"name":new_name,"face_embedding":face_embedding,"voice_embedding":voice_embedding}
+def create_student(student_name,student_psswd,student_username,face_embedding=None,voice_embedding=None):
+    data={"name":student_name,"username":student_username,"password":hash_pass(student_psswd),"face_embedding":face_embedding,"voice_embedding":voice_embedding}
     response=supabase.table("students").insert(data).execute()
     return response.data
 
@@ -78,3 +91,16 @@ def create_attendance(logs):
 def get_attendance_for_teacher(teacher_id):
     response=supabase.table("attendance_logs").select("*,subjects!inner(*)").eq("subjects.teacher_id",teacher_id).execute()
     return response.data
+
+
+def update_student_biometrics(student_id,face_embedding,voice_embedding=None):
+    data={"face_embedding":face_embedding}
+    if voice_embedding is not None:
+        data["voice_embedding"]=voice_embedding
+    response=supabase.table("students").update(data).eq("student_id",student_id).execute()
+    return response.data[0] if response.data else None
+
+def update_student_voice(student_id,voice_embedding):
+    data={"voice_embedding":voice_embedding}
+    response=supabase.table("students").update(data).eq("student_id",student_id).execute()
+    return response.data[0] if response.data else None

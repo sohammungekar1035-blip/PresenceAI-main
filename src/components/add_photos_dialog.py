@@ -9,19 +9,17 @@ def add_photos_dialog():
 
     t1,t2=st.columns(2)
     with t1:
-        type_camera="primary" if st.session_state.photo_tab=="camera" else "tertiary"
-        if st.button("Capture Photo",type=type_camera,width="stretch"):
+        if st.button("Capture Photo",type="primary",width="stretch"):
             st.session_state.photo_tab="camera"
             
 
     with t2:
-        type_upload="primary" if st.session_state.photo_tab=="upload" else "tertiary"
-        if st.button("Upload Photos",type=type_upload,width="stretch"):
+        if st.button("Upload Photos",type="primary",width="stretch"):
             st.session_state.photo_tab="upload"
             
 
     if st.session_state.photo_tab=="camera":
-        cam_photo=st.camera_input("Take Snapshot",key="dialog_cam")
+        cam_photo=st.camera_input("Take Snapshot",key="dialog_cam",resolution="1080p")
         if cam_photo:
             st.session_state.attendance_images.append(Image.open(cam_photo))
             st.toast("Image Captured")
