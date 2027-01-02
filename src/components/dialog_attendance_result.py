@@ -1,6 +1,7 @@
 import streamlit as st
 
 from src.database.db import create_attendance
+from src.utils.email_notifier import notify_absent_parents
 
 def show_attendance_result(df,logs):
         st.write("Please review attendance before confirming")
@@ -16,6 +17,7 @@ def show_attendance_result(df,logs):
             if st.button("Confirm & Save",width="stretch",type="primary"):
                 try:
                     create_attendance(logs)
+                    notify_absent_parents(logs)
                     st.toast("Attendance Recorded")
                     st.session_state.attendance_images=[]
                     st.session_state.voice_attendance_results=None

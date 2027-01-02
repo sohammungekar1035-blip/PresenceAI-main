@@ -42,8 +42,8 @@ def get_all_students():
     response=supabase.table("students").select("*").execute()
     return response.data
 
-def create_student(student_name,student_psswd,student_username,face_embedding=None,voice_embedding=None):
-    data={"name":student_name,"username":student_username,"password":hash_pass(student_psswd),"face_embedding":face_embedding,"voice_embedding":voice_embedding}
+def create_student(student_name,student_psswd,student_username,parent_email,face_embedding=None,voice_embedding=None):
+    data={"name":student_name,"username":student_username,"password":hash_pass(student_psswd),"face_embedding":face_embedding,"voice_embedding":voice_embedding,"parent_email":parent_email}
     response=supabase.table("students").insert(data).execute()
     return response.data
 

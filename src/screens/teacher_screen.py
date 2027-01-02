@@ -264,13 +264,15 @@ def teacher_screen_login():
     footer_dashboard()
 
 
-def register_teacher(teacher_username, teacher_name, teacher_psswd, teacher_conf_psswd):
-    if not teacher_username or not teacher_name or not teacher_psswd:
+def register_teacher(teacher_username, teacher_name, teacher_psswd, teacher_conf_psswd,teacher_access_code):
+    if not teacher_username or not teacher_name or not teacher_psswd or not teacher_access_code:
         return False, "All fields are required!"
     if check_teacher_exists(teacher_username):
         return False, "Username already taken"
     if teacher_psswd != teacher_conf_psswd:
         return False, "Password doesn't match"
+    if teacher_access_code != st.secrets.get("TEACHER_ACCESS_CODE"):
+        return False, "Invalid Code! Unauthorized registration blocked"
     try:
         create_teacher(teacher_username, teacher_psswd, teacher_name)
         return True, "Registered Successfully"
@@ -296,12 +298,13 @@ def teacher_screen_register():
     teacher_name = st.text_input("Enter name", placeholder="Shanaya")
     teacher_psswd = st.text_input("Enter password", placeholder="Enter password", type="password")
     teacher_conf_psswd = st.text_input("Confirm your password", placeholder="Enter password", type="password")
+    access_code=st.text_input("Enter acess code",placeholder="Enter acess code",type="password")
 
     st.divider()
     btn1, btn2 = st.columns(2)
     with btn1:
         if st.button("Register now", icon=":material/passkey:", shortcut="control+enter", width="stretch"):
-            successs, message = register_teacher(teacher_username, teacher_name, teacher_psswd, teacher_conf_psswd)
+            successs, message = register_teacher(teacher_username, teacher_name, teacher_psswd, teacher_conf_psswd,access_code)
             if successs:
                 st.success(message)
                 import time
@@ -315,3 +318,5 @@ def teacher_screen_register():
         if st.button("Login instead", icon=":material/passkey:", type="primary", width="stretch"):
             st.session_state.teacher_login_type = "login"
             st.rerun()
+
+    footer_dashboard()

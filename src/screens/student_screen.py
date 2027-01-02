@@ -130,15 +130,15 @@ def student_screen_login():
     footer_dashboard()
 
 
-def register_student(student_username,student_name,student_psswd,student_conf_psswd):
-    if not student_name or not student_username or not student_psswd or not student_conf_psswd:
+def register_student(student_username,student_name,student_psswd,student_conf_psswd,parent_email):
+    if not student_name or not student_username or not student_psswd or not student_conf_psswd or not parent_email:
         return False,"All fields are required!"
     if check_student_exist(student_username):
         return False, "Username already taken"
     if student_psswd!=student_conf_psswd:
         return False,"Password doesn't match"
     try:
-        create_student(student_name,student_psswd,student_username)
+        create_student(student_name,student_psswd,student_username,parent_email)
         return True,"Registered Successfully"
     except Exception as e:
         return False,"Unexpected Error"
@@ -159,6 +159,7 @@ def student_screen_register():
 
     student_username = st.text_input("Enter username", placeholder="@aarti")
     student_name = st.text_input("Enter name", placeholder="Aarti")
+    parent_email=st.text_input("Enter parent Email",placeholder="Enter parent email")
     student_psswd = st.text_input("Enter password", placeholder="Enter password", type="password")
     student_conf_psswd = st.text_input("Confirm your password", placeholder="Enter password", type="password")
 
@@ -167,7 +168,7 @@ def student_screen_register():
     btn1,btn2=st.columns(2,)
     with btn1:
         if st.button("Register",width="stretch",icon=":material/passkey:",shortcut="control+enter"):
-            success,message=register_student(student_username,student_name,student_psswd,student_conf_psswd)
+            success,message=register_student(student_username,student_name,student_psswd,student_conf_psswd,parent_email)
             if success:
                 st.success(message)
                 time.sleep(1)
