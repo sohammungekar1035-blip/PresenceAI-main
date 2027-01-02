@@ -298,7 +298,7 @@ def teacher_screen_register():
     teacher_name = st.text_input("Enter name", placeholder="Shanaya")
     teacher_psswd = st.text_input("Enter password", placeholder="Enter password", type="password")
     teacher_conf_psswd = st.text_input("Confirm your password", placeholder="Enter password", type="password")
-    access_code=st.text_input("Enter acess code",placeholder="Enter acess code",type="password")
+    access_code=st.text_input("Enter access code",placeholder="Enter access code",type="password")
 
     st.divider()
     btn1, btn2 = st.columns(2)
